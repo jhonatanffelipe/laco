@@ -1,0 +1,2 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="200dp" android:minHeight="50dp" android:minResizeWidth="180dp" android:minResizeHeight="50dp"
+    android:updatePeriodMillis="0" android:initialLayout="@layout/widget" android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" android:previewImage="@drawable/previa_widget" />
