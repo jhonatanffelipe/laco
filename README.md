@@ -64,7 +64,7 @@ Os mesmos seis temas do [Terminal](https://github.com/jhonatanffelipe/terminal).
 - Em repositórios em que você só tem leitura, ele apenas atualiza.
 - A pasta precisa ficar no armazenamento interno; cartão de memória e nuvem não servem.
 - Não há suporte a Git LFS nem a submódulos.
-- Uma organização pode exigir que um administrador aprove o Laço antes de mostrar os repositórios dela.
+- Uma organização pode bloquear apps de fora. Em **Adicionar**, toque em **+ Organização** e depois em **Grant** no GitHub. Se aparecer **Request**, um dono da organização precisa aprovar.
 
 ## Como funciona
 

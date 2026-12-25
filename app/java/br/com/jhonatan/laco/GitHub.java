@@ -35,6 +35,9 @@ final class GitHub {
         long atualizado;
     }
 
+    /** Onde a pessoa vê e libera, no GitHub, as organizações que o Laço alcança. */
+    static final String PAGINA_ORGANIZACOES = "https://github.com/settings/connections/applications/" + CLIENTE;
+
     private GitHub() { }
 
     static boolean temLogin() { return !CLIENTE.isEmpty(); }

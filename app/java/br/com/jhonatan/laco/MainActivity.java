@@ -62,7 +62,7 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
     private volatile int sessao;
     // lista
     private String dono = "", filtro = "", erroLista;
-    private boolean carregando;
+    private boolean carregando, foiLiberar;
     private EditText busca;
     private FrameLayout topoLista;
     private BaseAdapter lista;
@@ -100,6 +100,10 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
         super.onResume();
         Motor.ouvinte = this;
         if (tela == INICIO) { mostrarInicio(); Motor.olhar(this); }
+        if (foiLiberar) {
+            foiLiberar = false;
+            if (tela == LISTA) carregar(); else adicionar();
+        }
     }
 
     @Override protected void onPause() { if (Motor.ouvinte == this) Motor.ouvinte = null; super.onPause(); }
@@ -333,6 +337,7 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
         final boolean gh = prefs.getBoolean("preferirGitHub", false);
         m.getMenu().add(0, 1, 0, "Conta: " + prefs.getString("login", "")).setEnabled(false);
         m.getMenu().add(0, 2, 0, "Em conflito, vale: " + (gh ? "GitHub" : "tablet"));
+        m.getMenu().add(0, 5, 0, "Liberar organização…");
         m.getMenu().add(0, 3, 0, "Cores…");
         m.getMenu().add(0, 4, 0, "Sair da conta…");
         m.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() { @Override public boolean onMenuItemClick(android.view.MenuItem i) {
@@ -340,6 +345,7 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
                 case 2: conflitos(gh); break;
                 case 3: cores(); break;
                 case 4: sair(); break;
+                case 5: liberarOrganizacao(); break;
             }
             return true;
         } });
@@ -401,8 +407,9 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
             @Override public View getView(int i, View velho, ViewGroup g) {
                 if (visiveis.isEmpty()) {
                     View r = telas.recado(carregando ? "Buscando seus repositórios…" : erroLista != null ? erroLista + "\n\nToque para tentar de novo."
-                        : filtro.isEmpty() ? "Nenhum repositório por aqui.\nSe for de uma organização, ela pode precisar aprovar o Laço no GitHub." : "Nada com \"" + filtro + "\".");
+                        : filtro.isEmpty() ? "Nenhum repositório por aqui.\n\nSe for de uma organização, toque para liberar o acesso no GitHub." : "Nada com \"" + filtro + "\".");
                     if (erroLista != null) r.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) { carregar(); } });
+                    else if (!carregando && filtro.isEmpty()) r.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) { liberarOrganizacao(); } });
                     return r;
                 }
                 final GitHub.Item it = visiveis.get(i);
@@ -470,6 +477,18 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
                 } });
             }
         } }.start();
+    }
+
+    /** O GitHub só mostra repositórios privados de uma organização depois que ela libera o app. */
+    @Override
+    public void liberarOrganizacao() {
+        new AlertDialog.Builder(this).setTitle("Liberar organização")
+            .setMessage("O GitHub pede uma liberação para cada organização.\n\n1. Na página que vai abrir, desça até \"Organization access\".\n2. Toque em \"Grant\" ao lado da organização. Se aparecer \"Request\", um dono dela precisa aprovar o pedido.\n3. Volte ao Laço: a lista se atualiza sozinha.")
+            .setNegativeButton("Cancelar", null)
+            .setPositiveButton("Abrir o GitHub", new DialogInterface.OnClickListener() { @Override public void onClick(DialogInterface d, int w) {
+                foiLiberar = true;
+                abrir(GitHub.PAGINA_ORGANIZACOES);
+            } }).show();
     }
 
     @Override public void dono(String d) { dono = d; topo(); filtrar(); }
