@@ -1,0 +1,26 @@
+CC=$(BIN)/zcc
+AR=$(BIN)/zar
+CFLAGS=-O2 -w -I$(PRE)/include
+LDFLAGS=-static -L$(PRE)/lib -Wl,-z,max-page-size=16384 -s
+CURL_CFLAGS=-I$(PRE)/include -DCURL_STATICLIB
+CURL_LDFLAGS=-lcurl -lmbedtls -lmbedx509 -lmbedcrypto -lz
+CURL_CONFIG=true
+NO_OPENSSL=1
+NO_EXPAT=1
+NO_GETTEXT=1
+NO_PERL=1
+NO_PYTHON=1
+NO_TCLTK=1
+NO_REGEX=NeedsStartEnd
+NO_ICONV=1
+NO_INSTALL_HARDLINKS=1
+NO_UNIX_SOCKETS=1
+HAVE_SYSINFO=1
+ZLIB_PATH=$(PRE)
+SHELL_PATH=/system/bin/sh
+DEFAULT_PAGER=cat
+DEFAULT_EDITOR=true
+uname_S=Linux
+uname_M=aarch64
+uname_R=5
+prefix=/data/git
