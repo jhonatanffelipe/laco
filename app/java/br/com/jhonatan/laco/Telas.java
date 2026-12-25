@@ -41,6 +41,7 @@ final class Telas {
         void opcoes(Repo r, View ancora);
         void marcou();
         void dono(String d);
+        void liberarOrganizacao();
         void escolher(GitHub.Item i);
         void tema(String id);
     }
@@ -481,6 +482,14 @@ final class Telas {
             q.setMargins(dp(4), 0, dp(4), 0);
             f.addView(k, q);
         }
+        TextView g = texto(MAIS + " Organização", 13, t.destaque);
+        g.setGravity(Gravity.CENTER);
+        g.setPadding(dp(16), 0, dp(16), 0);
+        g.setBackground(toque(caixa(t.fundo, t.destaque, 18), 18));
+        g.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { a.liberarOrganizacao(); } });
+        LinearLayout.LayoutParams z = lp(-2, dp(36));
+        z.setMargins(dp(4), 0, dp(4), 0);
+        f.addView(g, z);
         HorizontalScrollView s = new HorizontalScrollView(c);
         s.setHorizontalScrollBarEnabled(false);
         s.addView(f, new ViewGroup.LayoutParams(-2, -2));
