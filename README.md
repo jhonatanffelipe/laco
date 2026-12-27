@@ -8,7 +8,7 @@ O Laço clona seus repositórios para uma pasta do tablet e cuida do resto. Voc�
 
 ## Instalar
 
-1. Baixe o [**Laco.apk**](https://github.com/jhonatanffelipe/laco/raw/download/Laco.apk) (4 MB) no tablet.
+1. Baixe o [**Laco-2.0.apk**](https://github.com/jhonatanffelipe/laco/raw/download/Laco-2.0.apk) (4 MB) no tablet.
 2. Abra o arquivo e permita a instalação de fontes desconhecidas.
 3. Toque em **Entrar com o GitHub**. O app mostra um código, você o digita no site do GitHub e autoriza. O Laço nunca vê sua senha.
 
