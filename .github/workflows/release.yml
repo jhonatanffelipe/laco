@@ -1,0 +1,17 @@
+name: Publicar release
+# Só roda quando alguém aperta o botão em Actions.
+on: workflow_dispatch
+# Vários toques seguidos não publicam ao mesmo tempo.
+concurrency:
+  group: release
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: scripts/release.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
