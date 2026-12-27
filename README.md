@@ -1,8 +1,8 @@
-<p align="center"><img src="docs/icone.png" width="120" alt="Ícone do Laço"></p>
+<p align="center"><img src="docs/icone-corda.png" width="120" alt="Ícone do Laço"></p>
 <h1 align="center">Laço</h1>
 <p align="center">Seus repositórios do GitHub no tablet Android, sincronizados com um toque.</p>
 
-![Tela inicial com seis repositórios, cada um com a sua corda até o GitHub](docs/prints/01-inicio.png)
+![Tela inicial com seis repositórios, cada um com a sua corda até o GitHub](docs/telas/01-inicio.png)
 
 O Laço clona seus repositórios para uma pasta do tablet e cuida do resto. Você edita os arquivos no app que quiser, toca em **Sincronizar**, e ele faz commit, pull, merge e push sozinho, em português.
 
@@ -39,11 +39,11 @@ Requisitos: Android 8 ou superior e processador ARM64.
 
 | Escolher repositórios | Selecionar | Acompanhar |
 |---|---|---|
-| ![Lista do GitHub com filtro por conta](docs/prints/03-lista.png) | ![Dois repositórios selecionados](docs/prints/04-selecao.png) | ![Andamento de cada repositório](docs/prints/05-sincronizando.png) |
+| ![Lista do GitHub com filtro por conta](docs/telas/03-lista.png) | ![Dois repositórios selecionados](docs/telas/04-selecao.png) | ![Andamento de cada repositório](docs/telas/05-sincronizando.png) |
 
 ### Widget
 
-![Widget nos temas claro e escuro](docs/prints/08-widget.png)
+![Widget nos temas claro e escuro](docs/telas/08-widget.png)
 
 Segure a tela inicial do tablet, toque em **Widgets** e procure por **Laço**.
 
@@ -53,7 +53,7 @@ O tema é claro; a lua, no alto da tela, troca para o escuro. No celular, a cord
 
 | Escuro | Celular |
 |---|---|
-| ![Lista no tema escuro](docs/prints/06-escuro.png) | <img src="docs/prints/07-celular.png" width="260" alt="Lista no celular"> |
+| ![Lista no tema escuro](docs/telas/06-escuro.png) | <img src="docs/telas/07-celular.png" width="260" alt="Lista no celular"> |
 
 ## O que acontece ao sincronizar
 
