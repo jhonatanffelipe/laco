@@ -12,7 +12,6 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
-import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -42,7 +41,7 @@ import java.util.List;
 import java.util.TreeSet;
 
 public final class MainActivity extends Activity implements Telas.Acoes, Motor.Ouvinte {
-    private static final int ENTRADA = 0, CODIGO = 1, INICIO = 2, LISTA = 3, CORES = 4;
+    private static final int ENTRADA = 0, CODIGO = 1, INICIO = 2, LISTA = 3;
     private static final int PEDE_ARQUIVOS = 1, PEDE_PASTA = 2;
     // Fica entre recriações da tela (troca de tema)
     private static List<GitHub.Item> itens;
@@ -51,7 +50,7 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
     private SharedPreferences prefs;
     private Telas telas;
     private Tema tema;
-    private Typeface fonte;
+    private Letras letra;
     private FrameLayout raiz;
     private int tela;
     private Telas.Inicio inicio;
@@ -77,10 +76,10 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
         tema = Tema.atual(this);
         setTheme(tema.claro ? R.style.Claro : R.style.Escuro);
         super.onCreate(b);
-        fonte = Typeface.createFromAsset(getAssets(), "fonts/jetbrains.ttf");
-        getWindow().setStatusBarColor(tema.barra);
-        getWindow().setNavigationBarColor(tema.barra);
-        getWindow().getDecorView().setSystemUiVisibility(tema.claro ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
+        letra = new Letras(this);
+        getWindow().setStatusBarColor(tema.topo);
+        getWindow().setNavigationBarColor(tema.fundo);
+        getWindow().getDecorView().setSystemUiVisibility(tema.claro ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
         raiz = new FrameLayout(this);
         raiz.setBackgroundColor(tema.fundo);
         setContentView(raiz);
@@ -90,7 +89,7 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
     }
 
     private void medir() {
-        telas = new Telas(this, tema, fonte, this, getResources().getDisplayMetrics().widthPixels);
+        telas = new Telas(this, tema, letra, this, getResources().getDisplayMetrics().widthPixels);
     }
 
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); if (escolhido != null) b.putString("escolhido", escolhido.nome); }
@@ -115,21 +114,18 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
         super.onConfigurationChanged(c);
         medir();
         if (tela == INICIO) mostrarInicio();
-        else if (tela == CORES) mostrarCores();
         else if (tela == ENTRADA) mostrarEntrada();
     }
 
     @Override
     public void onBackPressed() {
-        if (tela == LISTA || tela == CORES && prefs.contains("cores")) voltar();
+        if (tela == LISTA) voltar();
         else if (tela == CODIGO) cancelar();
         else super.onBackPressed();
     }
 
-    /** Cores, acesso e então o início. */
     private void avancar() {
-        if (!prefs.contains("cores")) mostrarCores();
-        else if (!Dados.entrou(this)) mostrarEntrada();
+        if (!Dados.entrou(this)) mostrarEntrada();
         else mostrarInicio();
     }
 
@@ -141,11 +137,6 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
     }
 
     private void mostrarEntrada() { trocar(ENTRADA, telas.entrada(GitHub.temLogin())); }
-
-    private void mostrarCores() {
-        android.util.DisplayMetrics m = getResources().getDisplayMetrics();
-        trocar(CORES, telas.cores(!prefs.contains("cores"), m.heightPixels));
-    }
 
     private void mostrarInicio() {
         inicio = telas.inicio(Motor.visiveis(this));
@@ -227,8 +218,8 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
 
     private EditText campo(String dica) {
         EditText e = new EditText(this);
-        e.setTypeface(fonte);
-        e.setTextSize(15);
+        e.setTypeface(letra.comum);
+        e.setTextSize(17);
         e.setTextColor(tema.texto);
         e.setHintTextColor(tema.apagado);
         e.setHint(dica);
@@ -338,12 +329,12 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
         m.getMenu().add(0, 1, 0, "Conta: " + prefs.getString("login", "")).setEnabled(false);
         m.getMenu().add(0, 2, 0, "Em conflito, vale: " + (gh ? "GitHub" : "tablet"));
         m.getMenu().add(0, 5, 0, "Liberar organização…");
-        m.getMenu().add(0, 3, 0, "Cores…");
+        m.getMenu().add(0, 3, 0, tema.claro ? "Usar tema escuro" : "Usar tema claro");
         m.getMenu().add(0, 4, 0, "Sair da conta…");
         m.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() { @Override public boolean onMenuItemClick(android.view.MenuItem i) {
             switch (i.getItemId()) {
                 case 2: conflitos(gh); break;
-                case 3: cores(); break;
+                case 3: trocarTema(); break;
                 case 4: sair(); break;
                 case 5: liberarOrganizacao(); break;
             }
@@ -363,14 +354,11 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
             }).setNegativeButton("Cancelar", null).show();
     }
 
-    @Override public void cores() { mostrarCores(); }
-
     @Override
-    public void tema(String id) {
-        boolean igual = prefs.contains("cores") && id.equals(tema.id);
-        prefs.edit().putString("cores", id).commit();
+    public void trocarTema() {
+        prefs.edit().putString("cores", tema.claro ? "escuro" : "claro").commit();
         WidgetSinc.atualizar(this);
-        if (igual) avancar(); else recreate();
+        recreate();
     }
 
     @Override public void voltar() { avancar(); if (tela == INICIO) Motor.olhar(this); }
@@ -396,7 +384,7 @@ public final class MainActivity extends Activity implements Telas.Acoes, Motor.O
         topoLista = new FrameLayout(this);
         l.addView(topoLista, new LinearLayout.LayoutParams(-1, -2));
         ListView v = new ListView(this);
-        v.setDivider(new android.graphics.drawable.ColorDrawable(tema.barra));
+        v.setDivider(new android.graphics.drawable.ColorDrawable(tema.linha));
         v.setDividerHeight(telas.dp(1));
         v.setSelector(new android.graphics.drawable.ColorDrawable(0));
         lista = new BaseAdapter() {

@@ -2,7 +2,7 @@
 <h1 align="center">Laço</h1>
 <p align="center">Seus repositórios do GitHub no tablet Android, sincronizados com um toque.</p>
 
-![Tela inicial com cinco repositórios e o botão Sincronizar tudo](docs/prints/01-inicio.png)
+![Tela inicial com seis repositórios, cada um com a sua corda até o GitHub](docs/prints/01-inicio.png)
 
 O Laço clona seus repositórios para uma pasta do tablet e cuida do resto. Você edita os arquivos no app que quiser, toca em **Sincronizar**, e ele faz commit, pull, merge e push sozinho, em português.
 
@@ -10,18 +10,30 @@ O Laço clona seus repositórios para uma pasta do tablet e cuida do resto. Voc�
 
 1. Baixe o [**Laco.apk**](https://github.com/jhonatanffelipe/laco/raw/download/Laco.apk) (6 MB) no tablet.
 2. Abra o arquivo e permita a instalação de fontes desconhecidas.
-3. Escolha as cores e toque em **Entrar com o GitHub**. O app mostra um código, você o digita no site do GitHub e autoriza. O Laço nunca vê sua senha.
+3. Toque em **Entrar com o GitHub**. O app mostra um código, você o digita no site do GitHub e autoriza. O Laço nunca vê sua senha.
+
+O arquivo para baixar ainda é o da versão 1.1, com o visual anterior. O da 2.0, das imagens desta página, sai em seguida.
 
 Requisitos: Android 8 ou superior e processador ARM64.
 
 ## Usar
 
+**Ler a lista.** Cada repositório é uma corda entre o tablet e o GitHub:
+
+| Corda | O que quer dizer |
+|---|---|
+| esticada | em dia |
+| frouxa, com um número | há mudanças para enviar |
+| partida | deu erro; o motivo está embaixo |
+| pontilhada | na fila, ou nunca sincronizado |
+| enchendo | sincronizando agora |
+
 **Trazer um repositório.** Toque em **Adicionar**, filtre por nome ou por conta (a sua e as organizações) e escolha. O seletor do próprio Android abre para você escolher ou criar a pasta. Se o repositório já estiver clonado ali, o Laço só passa a acompanhá-lo.
 
 **Sincronizar.** Há três jeitos no app e um fora dele:
 
-- a seta do cartão sincroniza só aquele repositório;
-- toque em alguns cartões para selecioná-los e depois em **Sincronizar selecionados**;
+- as setas da linha sincronizam só aquele repositório;
+- toque em algumas linhas para selecioná-las e depois em **Sincronizar selecionados**;
 - **Sincronizar tudo** cuida de todos, dois por vez;
 - o widget da tela inicial sincroniza tudo sem abrir o app.
 
@@ -31,17 +43,17 @@ Requisitos: Android 8 ou superior e processador ARM64.
 
 ### Widget
 
-![Widget nos temas Drácula e GitHub Claro](docs/prints/08-widget.png)
+![Widget nos temas claro e escuro](docs/prints/08-widget.png)
 
 Segure a tela inicial do tablet, toque em **Widgets** e procure por **Laço**.
 
-### Cores
+### Claro, escuro e celular
 
-Os mesmos seis temas do [Terminal](https://github.com/jhonatanffelipe/terminal). Troque no botão de paleta.
+O tema é claro; a lua, no alto da tela, troca para o escuro. No celular, a corda desce para baixo do nome.
 
-| | |
+| Escuro | Celular |
 |---|---|
-| ![Seis temas](docs/prints/07-cores.png) | ![Tema GitHub Claro](docs/prints/06-claro.png) |
+| ![Lista no tema escuro](docs/prints/06-escuro.png) | <img src="docs/prints/07-celular.png" width="260" alt="Lista no celular"> |
 
 ## O que acontece ao sincronizar
 
@@ -80,22 +92,23 @@ Os mesmos seis temas do [Terminal](https://github.com/jhonatanffelipe/terminal).
 | [`Motor.java`](app/java/br/com/jhonatan/laco/Motor.java) | Fila em segundo plano |
 | [`GitHub.java`](app/java/br/com/jhonatan/laco/GitHub.java) | Login e API |
 | [`Telas.java`](app/java/br/com/jhonatan/laco/Telas.java) | Interface |
+| [`Corda.java`](app/java/br/com/jhonatan/laco/Corda.java) | A corda de cada repositório |
 | [`WidgetSinc.java`](app/java/br/com/jhonatan/laco/WidgetSinc.java) | Widget |
 
 ## Testes
 
-`scripts/testar.sh` roda 52 verificações com repositórios reais: conflitos, renomeações, binários, envio simultâneo, merge interrompido e arquivos sigilosos. Falta validar a interface em um tablet. Os prints são renderizações do código das telas, com dados de exemplo.
+`scripts/testar.sh` roda 52 verificações com repositórios reais: conflitos, renomeações, binários, envio simultâneo, merge interrompido e arquivos sigilosos. Falta validar a interface em um tablet. Os prints saem de `scripts/prints.sh`, que roda o código das telas fora do Android, com dados de exemplo. O do widget é uma maquete.
 
 ## Gerar o APK
 
 Em um Ubuntu 24.04 x86_64, como root:
 
 ```bash
-scripts/1-baixar.sh   # ferramentas e fontes
+scripts/1-baixar.sh   # ferramentas e código de terceiros
 scripts/2-git.sh      # Git para ARM64
 scripts/3-apk.sh      # compila e assina
 ```
 
 ## Licença
 
-GPLv2, a mesma do [Git](https://git-scm.com). Também usa [curl](https://curl.se), [mbedTLS](https://github.com/Mbed-TLS/mbedtls), [zlib](https://zlib.net), [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) e as cores do [Dracula](https://draculatheme.com).
+GPLv2, a mesma do [Git](https://git-scm.com). Também usa [curl](https://curl.se), [mbedTLS](https://github.com/Mbed-TLS/mbedtls), [zlib](https://zlib.net), a letra [Barlow](https://github.com/jpt/barlow), de licença [OFL](app/fontes/LICENCA-OFL.txt).

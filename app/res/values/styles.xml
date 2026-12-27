@@ -1,16 +1,21 @@
 <resources>
-  <color name="bg">#282a36</color>
   <style name="Escuro" parent="@android:style/Theme.Material.NoActionBar">
-    <item name="android:colorPrimary">#282a36</item>
-    <item name="android:colorAccent">#bd93f9</item>
-    <item name="android:windowBackground">@color/bg</item>
-    <item name="android:statusBarColor">#21222c</item>
-    <item name="android:navigationBarColor">#21222c</item>
-    <item name="android:colorBackground">#282a36</item>
-    <item name="android:popupBackground">#343746</item>
+    <item name="android:colorPrimary">#163842</item>
+    <item name="android:colorAccent">#ffa470</item>
+    <item name="android:windowBackground">@color/fundo_escuro</item>
+    <item name="android:statusBarColor">#163842</item>
+    <item name="android:navigationBarColor">#0e2a32</item>
+    <item name="android:colorBackground">#0e2a32</item>
+    <item name="android:colorBackgroundFloating">#163842</item>
+    <item name="android:popupBackground">#163842</item>
   </style>
   <style name="Claro" parent="@android:style/Theme.Material.Light.NoActionBar">
-    <item name="android:colorAccent">#0969da</item>
-    <item name="android:windowBackground">@android:color/white</item>
+    <item name="android:colorPrimary">#0e2f38</item>
+    <item name="android:colorAccent">#a83f00</item>
+    <item name="android:windowBackground">@color/fundo_claro</item>
+    <item name="android:statusBarColor">#0e2f38</item>
+    <item name="android:colorBackground">#f7f9f9</item>
   </style>
+  <color name="fundo_escuro">#0e2a32</color>
+  <color name="fundo_claro">#f7f9f9</color>
 </resources>
