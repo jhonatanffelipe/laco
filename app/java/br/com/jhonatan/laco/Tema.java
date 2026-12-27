@@ -8,12 +8,16 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Um conjunto de cores da interface (assets/temas.txt). */
+/**
+ * Um conjunto de cores da interface (assets/temas.txt). `destaque`, `mudFundo` e `erroFundo` são para formas;
+ * em texto, use a versão com `Texto`, que tem contraste para ser lida.
+ */
 final class Tema {
     final String id, nome;
     final boolean claro;
-    final int fundo, texto, cursor, barra, linha, apagado, destaque;
-    final int[] cores = new int[16];
+    final int fundo, texto, cursor, barra, linha, apagado, destaque, sobre, destaqueTexto, okTexto, okFundo, mudTexto, mudFundo, erroTexto, erroFundo;
+    /** A barra de cima é escura nos dois temas. */
+    final int topo, noTopo;
 
     private static List<Tema> todos;
 
@@ -29,8 +33,16 @@ final class Tema {
         linha = cor(f[7]);
         apagado = cor(f[8]);
         destaque = cor(f[9]);
-        String[] c = f[10].split(" ");
-        for (int i = 0; i < 16; i++) cores[i] = cor(c[i]);
+        sobre = cor(f[10]);
+        destaqueTexto = cor(f[11]);
+        okTexto = cor(f[12]);
+        okFundo = cor(f[13]);
+        mudTexto = cor(f[14]);
+        mudFundo = cor(f[15]);
+        erroTexto = cor(f[16]);
+        erroFundo = cor(f[17]);
+        topo = claro ? texto : barra;
+        noTopo = claro ? fundo : texto;
     }
 
     private static int cor(String h) { return 0xff000000 | Integer.parseInt(h, 16); }
@@ -52,12 +64,11 @@ final class Tema {
     }
 
     static Tema atual(Context c) {
-        Tema t = por(c, Dados.prefs(c).getString("cores", "dracula"));
-        return t != null ? t : todos(c).get(0);
+        Tema t = por(c, Dados.prefs(c).getString("cores", "claro"));
+        return t != null ? t : todos(c).get(0); // quem usava um tema antigo passa para o claro
     }
 
-    /** O tema com esse id, ou null. */
-    static Tema por(Context c, String id) {
+    private static Tema por(Context c, String id) {
         for (Tema t : todos(c)) if (t.id.equals(id)) return t;
         return null;
     }

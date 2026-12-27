@@ -40,7 +40,7 @@ public final class WidgetSinc extends AppWidgetProvider {
         }
         if (erros > 0) return new Object[]{erros == 1 ? "1 precisa de atenção" : erros + " precisam de atenção", 1};
         String n = l.size() == 1 ? "1 repositório" : l.size() + " repositórios";
-        return new Object[]{n + " · " + hora(antigo), 0};
+        return new Object[]{n + ", " + hora(antigo), 0};
     }
 
     /** Horário fixo: o widget não se redesenha sozinho a cada minuto. */
@@ -61,9 +61,9 @@ public final class WidgetSinc extends AppWidgetProvider {
         v.setInt(R.id.fundo, "setColorFilter", t.fundo);
         v.setTextColor(R.id.titulo, t.texto);
         v.setTextViewText(R.id.situacao, (String) s[0]);
-        v.setTextColor(R.id.situacao, modo == 1 ? t.cores[1] : t.apagado);
+        v.setTextColor(R.id.situacao, modo == 1 ? t.erroTexto : t.apagado);
         v.setInt(R.id.botao_fundo, "setColorFilter", t.destaque);
-        v.setInt(R.id.botao_icone, "setColorFilter", t.fundo);
+        v.setInt(R.id.botao_icone, "setColorFilter", t.sobre);
         v.setViewVisibility(R.id.botao_icone, modo == 2 ? View.GONE : View.VISIBLE);
         v.setViewVisibility(R.id.girando, modo == 2 ? View.VISIBLE : View.GONE);
         int f = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;

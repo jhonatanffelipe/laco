@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="br.com.jhonatan.laco" android:versionCode="2" android:versionName="1.1">
+    package="br.com.jhonatan.laco" android:versionCode="3" android:versionName="2.0">
     <!-- targetSdk 28: o Git trabalha direto nas pastas do tablet, e do 30 em diante o Android corta esse acesso. -->
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28" />
     <uses-permission android:name="android.permission.INTERNET" />
@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/Escuro"
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/Claro"
         android:extractNativeLibs="true" android:allowBackup="false">
         <activity android:name=".MainActivity" android:launchMode="singleTask" android:exported="true" android:resizeableActivity="true"
             android:windowSoftInputMode="adjustResize|stateHidden"
